@@ -1,0 +1,759 @@
+/* 콩팥 수호대: 혈뇨와 단백뇨 처치하기 - 스타일시트 */
+
+/* 글로벌 변수 설정 */
+:root {
+  --bg-dark: #0d0614;
+  --bg-card: rgba(30, 15, 35, 0.7);
+  --border-color: rgba(219, 70, 239, 0.3);
+  --color-primary: #ff3b6f; /* 콩팥/적혈구 붉은 톤 */
+  --color-secondary: #00ffcc; /* 정화/에메랄드 톤 */
+  --color-cyan: #00d2ff;
+  --color-purple: #d946ef;
+  --color-yellow: #facc15;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --shadow-glow: 0 0 20px rgba(219, 70, 239, 0.4);
+  --font-game: 'Outfit', 'Noto Sans KR', sans-serif;
+  --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 기본 리셋 및 전역 스타일 */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body, html {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--bg-dark);
+  font-family: var(--font-game);
+  color: var(--text-main);
+}
+
+#app {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  /* 콩팥 내부 혈관처럼 어둡고 붉은 기운이 도는 역동적인 그라데이션 */
+  background: radial-gradient(circle at 30% 30%, #2a0b1b 0%, #0d050e 70%, #040106 100%);
+}
+
+/* 스크린 레이아웃 공통 */
+.screen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+  z-index: 10;
+}
+
+.screen.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* 글래스모피즘 컨테이너 및 모달 카드 */
+.lobby-content, .customizer-content, .modal-card {
+  width: 90%;
+  max-width: 580px;
+  background: var(--bg-card);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid var(--border-color);
+  border-radius: 24px;
+  padding: 40px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), var(--shadow-glow);
+  text-align: center;
+  animation: fadeInDown 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* 타이틀 및 브랜딩 */
+.logo-area {
+  margin-bottom: 24px;
+}
+
+.logo-area .badge {
+  display: inline-block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--color-secondary);
+  background: rgba(0, 255, 204, 0.1);
+  padding: 6px 16px;
+  border-radius: 50px;
+  border: 1px solid rgba(0, 255, 204, 0.2);
+  margin-bottom: 12px;
+}
+
+.logo-area h1 {
+  font-size: 3rem;
+  font-weight: 900;
+  letter-spacing: -1px;
+  background: linear-gradient(135deg, #fff 30%, var(--color-primary) 70%, var(--color-purple) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 4px 15px rgba(255, 59, 111, 0.2);
+}
+
+.logo-area .subtitle {
+  font-size: 1.25rem;
+  color: var(--text-muted);
+  font-weight: 300;
+  margin-top: 4px;
+  letter-spacing: 0.5px;
+}
+
+/* 설명 카드 */
+.tutorial-card {
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  padding: 24px;
+  text-align: left;
+  margin-bottom: 30px;
+}
+
+.tutorial-card h3 {
+  font-size: 1.1rem;
+  margin-bottom: 12px;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tutorial-card ul {
+  list-style: none;
+}
+
+.tutorial-card li {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+  position: relative;
+  padding-left: 14px;
+}
+
+.tutorial-card li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: var(--color-primary);
+  font-weight: bold;
+}
+
+.tutorial-card kbd {
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-size: 0.75rem;
+  font-family: monospace;
+  margin: 0 2px;
+  box-shadow: 0 2px 0 rgba(0,0,0,0.3);
+}
+
+/* 버튼 시스템 */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 28px;
+  font-size: 1rem;
+  font-weight: 700;
+  border-radius: 14px;
+  border: none;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  font-family: var(--font-game);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-purple) 100%);
+  color: white;
+  box-shadow: 0 8px 24px rgba(255, 59, 111, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(255, 59, 111, 0.5), 0 0 10px var(--color-purple);
+}
+
+.btn-primary:active {
+  transform: translateY(1px);
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-main);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+.btn-danger {
+  background: rgba(239, 68, 68, 0.2);
+  color: #fca5a5;
+  border: 1px solid rgba(239, 68, 68, 0.4);
+}
+
+.btn-danger:hover {
+  background: rgba(239, 68, 68, 0.4);
+  transform: translateY(-2px);
+}
+
+.action-buttons {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+}
+
+/* 아바타 커스터마이저 전용 */
+.customizer-content {
+  max-width: 640px;
+}
+
+.customizer-content h2 {
+  font-size: 2.2rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+  background: linear-gradient(135deg, #fff, var(--color-secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.customizer-content .desc {
+  color: var(--text-muted);
+  margin-bottom: 24px;
+  font-size: 0.95rem;
+}
+
+.preview-panel {
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 20px;
+  display: inline-block;
+  margin-bottom: 24px;
+  box-shadow: inset 0 4px 20px rgba(0,0,0,0.6);
+}
+
+#customizer-preview {
+  display: block;
+  background: radial-gradient(circle, rgba(40,15,45,0.4) 0%, rgba(10,5,15,0.8) 100%);
+  border-radius: 12px;
+}
+
+.preview-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 10px;
+  letter-spacing: 1px;
+}
+
+.options-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  text-align: left;
+  margin-bottom: 30px;
+}
+
+@media (max-width: 600px) {
+  .options-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+.option-group h4 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-main);
+  margin-bottom: 12px;
+  border-left: 3px solid var(--color-secondary);
+  padding-left: 8px;
+}
+
+.selector-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.selector-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 10px 16px;
+  color: var(--text-muted);
+  font-family: var(--font-game);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.selector-item .icon {
+  font-size: 1.2rem;
+}
+
+.selector-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-main);
+}
+
+.selector-item.active {
+  background: rgba(0, 255, 204, 0.1);
+  border-color: var(--color-secondary);
+  color: var(--color-secondary);
+  box-shadow: 0 0 15px rgba(0, 255, 204, 0.2);
+}
+
+.color-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.color-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 12px;
+  color: var(--text-muted);
+  font-family: var(--font-game);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.color-item .color-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: var(--btn-color);
+  box-shadow: 0 0 8px var(--btn-color);
+}
+
+.color-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-main);
+}
+
+.color-item.active {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--btn-color);
+  color: var(--btn-color);
+  box-shadow: 0 0 15px var(--btn-color);
+}
+
+#btn-save-customizer {
+  width: 100%;
+}
+
+/* 인게임 스크린 구조 */
+#screen-game {
+  flex-direction: column;
+  justify-content: flex-start;
+  background: none;
+}
+
+/* 게임 HUD 스타일 */
+.hud {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 20px 40px;
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  align-items: center;
+  z-index: 20;
+  background: linear-gradient(to bottom, rgba(13, 6, 20, 0.9) 0%, rgba(13, 6, 20, 0) 100%);
+  pointer-events: none;
+}
+
+.hud-item {
+  pointer-events: auto;
+}
+
+.score-box {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.score-box .label {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: var(--color-purple);
+  margin-right: 8px;
+}
+
+.score-box .value {
+  font-size: 2.2rem;
+  font-weight: 900;
+  color: #fff;
+  text-shadow: 0 0 10px var(--color-purple);
+}
+
+.score-box .goal {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+.ammo-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 8px 16px;
+  border-radius: 50px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  max-width: 320px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.ammo-box .label {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  color: var(--color-secondary);
+}
+
+.ammo-progress-container {
+  flex-grow: 1;
+  height: 8px;
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.ammo-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-secondary), var(--color-cyan));
+  box-shadow: 0 0 10px var(--color-secondary);
+  border-radius: 4px;
+  transition: width 0.1s linear;
+}
+
+.ammo-box .value {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #fff;
+  min-width: 24px;
+  text-align: right;
+}
+
+.avatar-badge {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.btn-pause-icon {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: white;
+  font-size: 0.95rem;
+  transition: var(--transition-smooth);
+}
+
+.btn-pause-icon:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: scale(1.05);
+}
+
+/* 게임 캔버스 컨테이너 */
+.canvas-container {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 5;
+  background-color: transparent;
+}
+
+#game-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* 일시정지 및 결과 오버레이 */
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 100;
+  background: rgba(13, 6, 20, 0.85);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.modal-buttons .btn {
+  width: 100%;
+}
+
+/* 결과 카드 */
+.result-card {
+  max-width: 520px;
+  position: relative;
+  overflow: hidden;
+}
+
+.result-badge {
+  display: inline-block;
+  padding: 6px 16px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  border-radius: 50px;
+  margin-bottom: 16px;
+  text-transform: uppercase;
+}
+
+.result-card.success .result-badge {
+  background: rgba(0, 255, 204, 0.15);
+  color: var(--color-secondary);
+  border: 1px solid var(--color-secondary);
+  box-shadow: 0 0 15px rgba(0, 255, 204, 0.3);
+}
+
+.result-card.fail .result-badge {
+  background: rgba(239, 68, 68, 0.15);
+  color: #ef4444;
+  border: 1px solid #ef4444;
+  box-shadow: 0 0 15px rgba(239, 68, 68, 0.3);
+}
+
+.result-stats {
+  display: flex;
+  justify-content: center;
+  margin: 20px 0;
+}
+
+.stat-item {
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 16px 30px;
+  border-radius: 16px;
+}
+
+.stat-label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.stat-value {
+  font-size: 2rem;
+  font-weight: 900;
+  color: white;
+}
+
+/* 건강 정보 박스 */
+.health-message-box {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 59, 111, 0.2);
+  border-radius: 16px;
+  padding: 20px;
+  text-align: left;
+  margin: 20px 0;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.health-message-box .box-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.health-message-box p {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--text-main);
+}
+
+/* 모바일 가상 조작기 */
+#mobile-controls {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 220px;
+  z-index: 30;
+  display: none; /* 디바이스 감지해서 JS나 미디어쿼리로 노출 */
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 40px 40px 40px;
+  pointer-events: none;
+}
+
+#touch-joystick-zone {
+  width: 120px;
+  height: 120px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  pointer-events: auto;
+}
+
+#joystick-base {
+  width: 100px;
+  height: 100px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+#joystick-stick {
+  width: 44px;
+  height: 44px;
+  background: radial-gradient(circle, var(--text-main) 0%, var(--text-muted) 100%);
+  border-radius: 50%;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.5), 0 0 10px rgba(255, 255, 255, 0.3);
+  transition: transform 0.05s ease;
+}
+
+#touch-shoot-zone {
+  pointer-events: auto;
+}
+
+#btn-mobile-shoot {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--color-primary) 0%, var(--color-purple) 100%);
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  color: white;
+  font-family: var(--font-game);
+  font-size: 1.1rem;
+  font-weight: 900;
+  letter-spacing: 1px;
+  box-shadow: 0 8px 20px rgba(255, 59, 111, 0.4), var(--shadow-glow);
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+
+#btn-mobile-shoot:active {
+  transform: scale(0.92);
+  background: radial-gradient(circle, var(--color-purple) 0%, var(--color-primary) 100%);
+}
+
+/* 터치가 가능한 디바이스 및 작은 화면에서 조이스틱을 드러냄 */
+@media (hover: none) and (pointer: coarse), (max-width: 1024px) {
+  #mobile-controls {
+    display: flex;
+  }
+  .hud {
+    padding: 15px 20px;
+  }
+}
+
+/* 애니메이션 */
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 반응형 조정 */
+@media (max-width: 480px) {
+  .lobby-content, .customizer-content, .modal-card {
+    padding: 24px 16px;
+    border-radius: 16px;
+  }
+  .logo-area h1 {
+    font-size: 2.2rem;
+  }
+  .action-buttons {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .action-buttons .btn {
+    width: 100%;
+  }
+  .hud {
+    grid-template-columns: 1fr 1.2fr 40px;
+  }
+  .ammo-box {
+    padding: 6px 12px;
+  }
+}
